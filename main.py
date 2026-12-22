@@ -24,7 +24,8 @@ def main() -> None:
     name = names[0]
     with open(os.path.join("/input", name), "rb") as f:
         tokens = f.read().split()
-    total = sum(int(t) ** 2 for t in tokens if t[-1] % 2 == 0)
+    total = sum(int(t) ** 2 for t in tokens
+                if t.lstrip(b"+-").isdigit() and t[-1] % 2 == 0)
     os.makedirs("/output", exist_ok=True)
     out_name = name[:-2] + "out" if name.endswith(".in") else name + ".out"
     with open(os.path.join("/output", out_name), "w") as f:
