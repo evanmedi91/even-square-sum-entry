@@ -12,7 +12,8 @@ evenness test. That keeps thousand-digit odd integers out of
 the big-int machinery entirely. Even tokens go through
 Python's exact integers, so squares of any size stay exact.
 Revised after local checks with negative evens, zero, all-odd
-input and a 1,000-digit even token.
+input and a 1,000-digit even token; re-verified 2026-12-22
+against an exact big-integer reference.
 """
 
 import os
